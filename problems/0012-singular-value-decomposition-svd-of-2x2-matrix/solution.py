@@ -13,6 +13,11 @@ def svd_2x2_singular_values(A: np.ndarray) -> tuple:
         - S: length-2 array of singular values
         - Vt: 2x2 orthogonal matrix (transpose of V)
     """
-    U,S,Vt = np.linalg.svd(A)
-    return (U,S,Vt)
+    eigenvals, eigenvects = np.linalg.eigh(A.T @ A)
+    idx = np.argsort(-eigenvals)
+    eigenvals = eigenvals[idx]
+    V = eigenvects[:, idx]
+    S = np.sqrt(np.clip(eigenvals, 0, None))
+    U = (A @ V) / S
     
+    return U, S, V.T  
